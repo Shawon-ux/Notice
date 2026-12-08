@@ -9,7 +9,9 @@
     "unreadCount": "{}টি অপঠিত",
     "attachment": "সংযুক্তি",
     "linkCopied": "লিংক কপি হয়েছে",
-    "openSettings": "সেটিংস"
+    "openSettings": "সেটিংস",
+    "summaryUnread": "{}টি নোটিশ পড়া বাকি",
+    "summaryCaughtUp": "সব নোটিশ পড়া হয়েছে"
   },
   "filters": {
     "all": "সব",
@@ -80,5 +82,11 @@
     "emptyResponse": "খালি তালিকা দেখাও",
     "hint": "প্রতিটি ব্যর্থতার সুইচ একবার কাজ করে, তারপর নিজে বন্ধ হয়ে যায়।",
     "reload": "এখনই নোটিশ আবার লোড করো"
+  },
+  "groups": {
+    "today": "আজ",
+    "yesterday": "গতকাল",
+    "thisWeek": "এই সপ্তাহে",
+    "older": "আগের নোটিশ"
   }
 }

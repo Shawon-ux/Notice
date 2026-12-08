@@ -32,6 +32,18 @@ widget tests. → Commit 2.
 attachment chip, settings sheet (language, theme, debug switches), README
 and this log. → Commit 3.
 
+### Prompt 4
+
+> give some nice frontend work and run the project
+
+**Result:** UI polish. Day sections (Today / Yesterday / Earlier this
+week / Older), a summary line under the title, scrollable filter chips with
+category icons and an unread count, and softly tinted unread cards with a
+corner dot, a "New" pill and a chevron that rotates when a card opens.
+Also a small press effect, a staggered entrance, card-shaped shimmer
+skeletons, snackbars with icons, and an animated icon for the empty and
+error states. Then the app was run in Chrome.
+
 ---
 
 ## How I used the output

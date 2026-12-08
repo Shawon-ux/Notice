@@ -9,7 +9,9 @@
     "unreadCount": "{} unread",
     "attachment": "Attachment",
     "linkCopied": "Link copied",
-    "openSettings": "Settings"
+    "openSettings": "Settings",
+    "summaryUnread": "You have {} unread",
+    "summaryCaughtUp": "Everything is read"
   },
   "filters": {
     "all": "All",
@@ -80,5 +82,11 @@
     "emptyResponse": "Serve an empty list",
     "hint": "Each failure switch fires once, then turns itself off.",
     "reload": "Reload notices now"
+  },
+  "groups": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "thisWeek": "Earlier this week",
+    "older": "Older"
   }
 }

@@ -79,14 +79,30 @@ class NoticeMessageView extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 76,
-                    height: 76,
-                    decoration: BoxDecoration(
-                      color: iconBackground,
-                      shape: BoxShape.circle,
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0.8, end: 1),
+                    duration: const Duration(milliseconds: 420),
+                    curve: Curves.easeOutBack,
+                    builder: (context, scale, child) =>
+                        Transform.scale(scale: scale, child: child),
+                    child: Container(
+                      width: 104,
+                      height: 104,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: iconBackground.withValues(alpha: 0.45),
+                      ),
+                      alignment: Alignment.center,
+                      child: Container(
+                        width: 76,
+                        height: 76,
+                        decoration: BoxDecoration(
+                          color: iconBackground,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(icon, size: 36, color: iconColor),
+                      ),
                     ),
-                    child: Icon(icon, size: 36, color: iconColor),
                   ),
                   SizedBox(height: spacing.lg),
                   Text(
@@ -106,9 +122,10 @@ class NoticeMessageView extends StatelessWidget {
                   ),
                   if (onRetry != null) ...[
                     SizedBox(height: spacing.lg),
-                    FilledButton(
+                    FilledButton.icon(
                       onPressed: onRetry,
-                      child: Text('states.retry'.tr()),
+                      icon: const Icon(Icons.refresh, size: 18),
+                      label: Text('states.retry'.tr()),
                     ),
                   ],
                 ],

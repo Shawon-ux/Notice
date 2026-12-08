@@ -77,8 +77,12 @@ turns itself off. There are no random errors.
 **Also**
 - Light, dark and system theme, saved.
 - English and Bangla, saved. Bangla digits are used in Bangla ("২ ঘণ্টা আগে").
-- Unread is never shown by colour alone: a bold title, a **New** label, an
-  accent bar and a screen-reader label all mark it. Read notices fade back.
+- A calm, scannable layout: notices are grouped by day (Today, Yesterday,
+  Earlier this week, Older), a summary line sits under the title, the
+  filter chips scroll and show an unread count, loading uses card-shaped
+  shimmer skeletons, and cards fade in one after another.
+- Unread is never shown by colour alone: a bold title, a **New** label, a
+  corner dot, an accent bar and a screen-reader label all mark it. Read notices fade back.
 
 ## Mock API
 
@@ -172,7 +176,6 @@ it with the data-layer implementation. Presentation only sees the domain.
 - Deep links to a single notice (`/notices/:id`) through go_router.
 - Golden tests for light, dark, English and Bangla, and an integration test
   that records the demo.
-- Group notices by day ("Today", "Earlier this week").
 - Typed translation keys (codegen) instead of string keys.
 
 ## AI usage log
