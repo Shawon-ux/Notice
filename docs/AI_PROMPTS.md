@@ -44,6 +44,49 @@ Also a small press effect, a staggered entrance, card-shaped shimmer
 skeletons, snackbars with icons, and an animated icon for the empty and
 error states. Then the app was run in Chrome.
 
+### Prompt 5
+
+> did you run it if yes give me the link of run
+
+**Result:** Confirmed the app was running and gave the local link
+(http://localhost:8686).
+
+### Prompt 6
+
+> stop the run
+
+**Result:** Stopped the running app.
+
+### Prompt 7
+
+> now i wan to run it on my phone so give me like this type link http://192.168.0.101:8686
+> so that i can run it on my phone i set up in my phn to view it just give me the accessible link in phn
+
+**Result:** Served the app on the local network
+(`flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8686`) at
+http://192.168.0.101:8686.
+
+### Prompt 8
+
+> i want to do it through usb connection
+
+**Result:** Forwarded the port over USB with `adb reverse tcp:8686 tcp:8686`
+and opened http://localhost:8686 on the phone.
+
+### Prompt 9
+
+> yeah it worked well
+
+**Result:** Listed the screenshots and the recording to capture for the
+README.
+
+### Prompt 10
+
+> give a apache 2.0 licenece
+
+**Result:** Added the Apache License 2.0 (`LICENSE`) and a License section
+to the README.
+
 ---
 
 ## How I used the output

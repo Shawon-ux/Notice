@@ -182,3 +182,14 @@ it with the data-layer implementation. Presentation only sees the domain.
 
 I used Claude Code to build this project. Every prompt I gave it is listed
 in order in [`docs/AI_PROMPTS.md`](docs/AI_PROMPTS.md).
+
+## License
+
+Copyright 2026 [Your Name]
+
+Licensed under the [Apache License, Version 2.0](LICENSE). You may not use
+this project except in compliance with the License. Unless required by
+applicable law or agreed to in writing, software distributed under the
+License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
