@@ -164,4 +164,51 @@ void main() {
       isTrue,
     );
   });
+
+  testWidgets('category chip filters, empty category is friendly', (
+    tester,
+  ) async {
+    final repo = FakeNoticeRepository([testNotice('a')]);
+    await pumpScreen(tester, repo);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Exams'));
+    await tester.pumpAndSettle();
+    expect(find.text('Title a'), findsOneWidget);
+
+    await tester.tap(find.text('General'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing here yet'), findsOneWidget);
+  });
+
+  testWidgets('swipe marks read and Undo brings it back', (tester) async {
+    final repo = FakeNoticeRepository([testNotice('a')]);
+    await pumpScreen(tester, repo);
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.text('Title a'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(repo.notices.single.isRead, isTrue);
+    expect(find.text('Marked as read'), findsOneWidget);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(repo.notices.single.isRead, isFalse);
+    expect(find.text('New'), findsOneWidget);
+  });
+
+  testWidgets('open notice with a link shows an attachment chip', (
+    tester,
+  ) async {
+    final repo = FakeNoticeRepository([
+      testNotice('a').copyWith(link: 'https://example.com/routine.pdf'),
+    ]);
+    await pumpScreen(tester, repo);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ActionChip), findsNothing);
+    await tester.tap(find.text('Title a'));
+    await tester.pumpAndSettle();
+    expect(find.text('Attachment · routine.pdf'), findsOneWidget);
+  });
 }

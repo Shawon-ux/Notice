@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/notice.dart';
 import '../formatters/relative_time.dart';
 import 'category_visuals.dart';
+import 'feedback_snack_bar.dart';
 
 /// One notice. Tapping opens it in place to show the full text.
 ///
@@ -186,13 +188,48 @@ class _Body extends StatelessWidget {
     final spacing = context.spacing;
     return Padding(
       padding: EdgeInsets.only(top: spacing.md),
-      child: SizedBox(
-        width: double.infinity,
-        child: Text(
-          notice.body(languageCode),
-          style: context.textStyles.bodyMedium?.copyWith(height: 1.45),
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              notice.body(languageCode),
+              style: context.textStyles.bodyMedium?.copyWith(height: 1.45),
+            ),
+          ),
+          if (notice.hasLink) ...[
+            SizedBox(height: spacing.md),
+            _AttachmentChip(link: notice.link!),
+          ],
+        ],
       ),
+    );
+  }
+}
+
+/// Shown when a notice has a link. Tapping copies the link; the mock data
+/// only has example.com addresses, so opening them would lead nowhere.
+class _AttachmentChip extends StatelessWidget {
+  const _AttachmentChip({required this.link});
+
+  final String link;
+
+  @override
+  Widget build(BuildContext context) {
+    final uri = Uri.tryParse(link);
+    final name = uri == null
+        ? link
+        : (uri.pathSegments.isNotEmpty ? uri.pathSegments.last : uri.host);
+    return ActionChip(
+      avatar: Icon(Icons.attach_file, size: 18, color: context.colors.primary),
+      label: Text('${'notices.attachment'.tr()} · $name'),
+      tooltip: link,
+      onPressed: () async {
+        await Clipboard.setData(ClipboardData(text: link));
+        if (!context.mounted) return;
+        showFeedbackSnackBar(context, message: 'notices.linkCopied'.tr());
+      },
     );
   }
 }

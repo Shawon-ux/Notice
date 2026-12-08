@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/settings/presentation/controllers/theme_mode_controller.dart';
 
 class NoticeApp extends ConsumerWidget {
   const NoticeApp({super.key});
@@ -15,7 +16,7 @@ class NoticeApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(appThemeModeProvider),
       routerConfig: ref.watch(appRouterProvider),
       locale: context.locale,
       supportedLocales: context.supportedLocales,

@@ -34,6 +34,16 @@ class NoticeMessageView extends StatelessWidget {
     message: 'states.caughtUpMessage'.tr(),
   );
 
+  /// Nothing in the selected category.
+  factory NoticeMessageView.emptyCategory(BuildContext context) =>
+      NoticeMessageView(
+        icon: Icons.inbox_outlined,
+        iconBackground: context.noticeColors.emptyTint,
+        iconColor: context.colors.primary,
+        title: 'states.emptyCategoryTitle'.tr(),
+        message: 'states.emptyCategoryMessage'.tr(),
+      );
+
   /// "Couldn't load notices" with Retry.
   factory NoticeMessageView.error(
     BuildContext context, {

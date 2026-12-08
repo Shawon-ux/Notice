@@ -1,10 +1,23 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/entities/notice.dart';
+import '../../domain/entities/notice_category.dart';
 
 part 'notice_view_state.g.dart';
 
-enum NoticeFilter { all, unread }
+/// The filter chips, in the order they appear.
+enum NoticeFilter {
+  all,
+  unread,
+  exams(NoticeCategory.exams),
+  classes(NoticeCategory.classes),
+  general(NoticeCategory.general);
+
+  const NoticeFilter([this.category]);
+
+  /// Set for the category chips, null for All and Unread.
+  final NoticeCategory? category;
+}
 
 /// Which filter chip is selected.
 @riverpod
@@ -37,9 +50,11 @@ List<Notice> applyNoticeFilter(
   NoticeFilter filter, {
   String? expandedId,
 }) {
+  final category = filter.category;
   return switch (filter) {
     NoticeFilter.all => notices,
     NoticeFilter.unread =>
       notices.where((n) => !n.isRead || n.id == expandedId).toList(),
+    _ => notices.where((n) => n.category == category).toList(),
   };
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../../settings/presentation/widgets/settings_sheet.dart';
 import '../../domain/entities/notice.dart';
 import '../../domain/failures/notice_failure.dart';
 import '../controllers/notice_view_state.dart';
@@ -13,6 +14,7 @@ import '../widgets/notice_card.dart';
 import '../widgets/notice_filter_bar.dart';
 import '../widgets/notice_list_skeleton.dart';
 import '../widgets/notice_message_view.dart';
+import '../widgets/swipe_to_toggle_read.dart';
 import '../widgets/unread_badge.dart';
 
 /// The notice board: the app's single screen.
@@ -53,7 +55,15 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
               onPressed: unreadCount == 0 ? null : _markAllRead,
               child: Text('notices.markAllRead'.tr()),
             ),
-          SizedBox(width: spacing.sm),
+          IconButton(
+            tooltip: 'notices.openSettings'.tr(),
+            icon: const Icon(Icons.tune),
+            onPressed: () => showSettingsSheet(
+              context,
+              onReload: () => ref.invalidate(noticesControllerProvider),
+            ),
+          ),
+          SizedBox(width: spacing.xs),
         ],
       ),
       body: SafeArea(
@@ -93,12 +103,15 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
       if (all.isEmpty) {
         child = NoticeMessageView.empty(context);
       } else if (visible.isEmpty) {
-        child = NoticeMessageView.caughtUp(context);
+        child = filter == NoticeFilter.unread
+            ? NoticeMessageView.caughtUp(context)
+            : NoticeMessageView.emptyCategory(context);
       } else {
         child = _NoticeList(
           notices: visible,
           expandedId: expandedId,
           onTap: _onNoticeTap,
+          onSwipe: (notice) => _setReadState(notice.id, read: !notice.isRead),
         );
       }
       return RefreshIndicator(onRefresh: _refresh, child: child);
@@ -129,6 +142,41 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     );
   }
 
+  /// Swipe toggles read state. Success offers Undo; failure has already
+  /// been rolled back by the controller and offers Retry.
+  Future<void> _setReadState(
+    String id, {
+    required bool read,
+    bool offerUndo = true,
+  }) async {
+    final outcome = read
+        ? await _controller.markRead(id)
+        : await _controller.markUnread(id);
+    if (!mounted) return;
+    switch (outcome) {
+      case SaveOutcome.saved when offerUndo:
+        showFeedbackSnackBar(
+          context,
+          message: read
+              ? 'feedback.markedRead'.tr()
+              : 'feedback.markedUnread'.tr(),
+          actionLabel: 'feedback.undo'.tr(),
+          onAction: () => _setReadState(id, read: !read, offerUndo: false),
+        );
+      case SaveOutcome.failed:
+        showFeedbackSnackBar(
+          context,
+          message: read
+              ? 'feedback.markReadFailed'.tr()
+              : 'feedback.markUnreadFailed'.tr(),
+          actionLabel: 'feedback.retry'.tr(),
+          onAction: () => _setReadState(id, read: read, offerUndo: offerUndo),
+        );
+      case SaveOutcome.saved || SaveOutcome.skipped:
+        break;
+    }
+  }
+
   Future<void> _markAllRead() async {
     final outcome = await _controller.markAllRead();
     if (outcome != SaveOutcome.failed || !mounted) return;
@@ -155,11 +203,13 @@ class _NoticeList extends StatelessWidget {
     required this.notices,
     required this.expandedId,
     required this.onTap,
+    required this.onSwipe,
   });
 
   final List<Notice> notices;
   final String? expandedId;
   final ValueChanged<Notice> onTap;
+  final ValueChanged<Notice> onSwipe;
 
   @override
   Widget build(BuildContext context) {
@@ -177,12 +227,17 @@ class _NoticeList extends StatelessWidget {
       separatorBuilder: (_, _) => SizedBox(height: spacing.md),
       itemBuilder: (context, index) {
         final notice = notices[index];
-        return NoticeCard(
+        return SwipeToToggleRead(
           key: ValueKey(notice.id),
-          notice: notice,
-          expanded: notice.id == expandedId,
-          now: now,
-          onTap: () => onTap(notice),
+          noticeId: notice.id,
+          isRead: notice.isRead,
+          onSwipe: () => onSwipe(notice),
+          child: NoticeCard(
+            notice: notice,
+            expanded: notice.id == expandedId,
+            now: now,
+            onTap: () => onTap(notice),
+          ),
         );
       },
     );

@@ -8,7 +8,8 @@
     "new": "New",
     "unreadCount": "{} unread",
     "attachment": "Attachment",
-    "linkCopied": "Link copied"
+    "linkCopied": "Link copied",
+    "openSettings": "Settings"
   },
   "filters": {
     "all": "All",
@@ -69,13 +70,15 @@
     "theme": "Theme",
     "themeSystem": "System",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "title": "Settings"
   },
   "debug": {
     "title": "Debug switches",
     "failNextLoad": "Fail next load",
     "failNextSave": "Fail next save",
     "emptyResponse": "Serve an empty list",
-    "hint": "Each failure switch fires once, then turns itself off."
+    "hint": "Each failure switch fires once, then turns itself off.",
+    "reload": "Reload notices now"
   }
 }
