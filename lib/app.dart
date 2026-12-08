@@ -19,7 +19,12 @@ class NoticeApp extends ConsumerWidget {
       routerConfig: ref.watch(appRouterProvider),
       locale: context.locale,
       supportedLocales: context.supportedLocales,
-      localizationsDelegates: context.localizationDelegates,
+      localizationsDelegates: [
+        ...context.localizationDelegates,
+        // easy_localization registers the legacy flutter/material
+        // localizations; material_ui widgets need their own.
+        GlobalMaterialLocalizations.delegate,
+      ],
     );
   }
 }

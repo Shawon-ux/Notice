@@ -1,0 +1,112 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/theme/app_theme.dart';
+
+/// Centered icon, title and message, used for the empty, caught-up and
+/// error states. It scrolls so pull to refresh still works on it.
+class NoticeMessageView extends StatelessWidget {
+  const NoticeMessageView({
+    required this.icon,
+    required this.iconBackground,
+    required this.iconColor,
+    required this.title,
+    required this.message,
+    this.onRetry,
+    super.key,
+  });
+
+  /// "No notices yet".
+  factory NoticeMessageView.empty(BuildContext context) => NoticeMessageView(
+    icon: Icons.campaign_outlined,
+    iconBackground: context.noticeColors.emptyTint,
+    iconColor: context.colors.primary,
+    title: 'states.emptyTitle'.tr(),
+    message: 'states.emptyMessage'.tr(),
+  );
+
+  /// "You're all caught up", for the Unread filter.
+  factory NoticeMessageView.caughtUp(BuildContext context) => NoticeMessageView(
+    icon: Icons.done_all,
+    iconBackground: context.noticeColors.emptyTint,
+    iconColor: context.colors.primary,
+    title: 'states.caughtUpTitle'.tr(),
+    message: 'states.caughtUpMessage'.tr(),
+  );
+
+  /// "Couldn't load notices" with Retry.
+  factory NoticeMessageView.error(
+    BuildContext context, {
+    required VoidCallback onRetry,
+  }) => NoticeMessageView(
+    icon: Icons.warning_amber_rounded,
+    iconBackground: context.noticeColors.errorTint,
+    iconColor: context.colors.onSurfaceVariant,
+    title: 'states.errorTitle'.tr(),
+    message: 'states.errorMessage'.tr(),
+    onRetry: onRetry,
+  );
+
+  final IconData icon;
+  final Color iconBackground;
+  final Color iconColor;
+  final String title;
+  final String message;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final spacing = context.spacing;
+    final textStyles = context.textStyles;
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.all(spacing.xl),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 76,
+                    height: 76,
+                    decoration: BoxDecoration(
+                      color: iconBackground,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(icon, size: 36, color: iconColor),
+                  ),
+                  SizedBox(height: spacing.lg),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: textStyles.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  SizedBox(height: spacing.xs),
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: textStyles.bodyMedium?.copyWith(
+                      color: context.colors.onSurfaceVariant,
+                    ),
+                  ),
+                  if (onRetry != null) ...[
+                    SizedBox(height: spacing.lg),
+                    FilledButton(
+                      onPressed: onRetry,
+                      child: Text('states.retry'.tr()),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
