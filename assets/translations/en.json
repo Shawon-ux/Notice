@@ -1,0 +1,81 @@
+{
+  "app": {
+    "title": "Notice 101"
+  },
+  "notices": {
+    "title": "Notices",
+    "markAllRead": "Mark all read",
+    "new": "New",
+    "unreadCount": "{} unread",
+    "attachment": "Attachment",
+    "linkCopied": "Link copied"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "categories": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "states": {
+    "emptyTitle": "No notices yet",
+    "emptyMessage": "New notices from your school show up here",
+    "caughtUpTitle": "You're all caught up",
+    "caughtUpMessage": "No unread notices right now. Nice work!",
+    "emptyCategoryTitle": "Nothing here yet",
+    "emptyCategoryMessage": "There are no notices in this category.",
+    "errorTitle": "Couldn't load notices",
+    "errorMessage": "Check your connection and try again.",
+    "retry": "Retry",
+    "loading": "Loading notices"
+  },
+  "feedback": {
+    "markReadFailed": "Couldn't mark as read",
+    "markUnreadFailed": "Couldn't mark as unread",
+    "markAllFailed": "Couldn't mark all as read",
+    "refreshFailed": "Couldn't refresh. Showing your saved notices.",
+    "markedRead": "Marked as read",
+    "markedUnread": "Marked as unread",
+    "allMarkedRead": "All notices marked as read",
+    "undo": "Undo",
+    "retry": "Retry"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{} min ago",
+    "hoursAgo": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "swipe": {
+    "markRead": "Mark read",
+    "markUnread": "Mark unread"
+  },
+  "semantics": {
+    "unread": "Unread",
+    "read": "Read",
+    "open": "Double tap to open",
+    "close": "Double tap to close"
+  },
+  "settings": {
+    "menu": "More options",
+    "language": "Language",
+    "english": "English",
+    "bangla": "বাংলা",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "debug": {
+    "title": "Debug switches",
+    "failNextLoad": "Fail next load",
+    "failNextSave": "Fail next save",
+    "emptyResponse": "Serve an empty list",
+    "hint": "Each failure switch fires once, then turns itself off."
+  }
+}

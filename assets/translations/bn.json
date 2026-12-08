@@ -1,0 +1,81 @@
+{
+  "app": {
+    "title": "নোটিশ ১০১"
+  },
+  "notices": {
+    "title": "নোটিশ",
+    "markAllRead": "সব পড়া হয়েছে",
+    "new": "নতুন",
+    "unreadCount": "{}টি অপঠিত",
+    "attachment": "সংযুক্তি",
+    "linkCopied": "লিংক কপি হয়েছে"
+  },
+  "filters": {
+    "all": "সব",
+    "unread": "অপঠিত",
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "categories": {
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "states": {
+    "emptyTitle": "এখনো কোনো নোটিশ নেই",
+    "emptyMessage": "তোমার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caughtUpTitle": "সব নোটিশ পড়া শেষ",
+    "caughtUpMessage": "এই মুহূর্তে কোনো অপঠিত নোটিশ নেই। দারুণ!",
+    "emptyCategoryTitle": "এখানে এখনো কিছু নেই",
+    "emptyCategoryMessage": "এই বিভাগে কোনো নোটিশ নেই।",
+    "errorTitle": "নোটিশ লোড করা যায়নি",
+    "errorMessage": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।",
+    "retry": "আবার চেষ্টা করো",
+    "loading": "নোটিশ লোড হচ্ছে"
+  },
+  "feedback": {
+    "markReadFailed": "পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "markUnreadFailed": "অপঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "markAllFailed": "সব পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "refreshFailed": "রিফ্রেশ করা যায়নি। সংরক্ষিত নোটিশ দেখানো হচ্ছে।",
+    "markedRead": "পড়া হিসেবে চিহ্নিত",
+    "markedUnread": "অপঠিত হিসেবে চিহ্নিত",
+    "allMarkedRead": "সব নোটিশ পড়া হিসেবে চিহ্নিত",
+    "undo": "ফিরিয়ে নাও",
+    "retry": "আবার চেষ্টা"
+  },
+  "time": {
+    "justNow": "এইমাত্র",
+    "minutesAgo": "{} মিনিট আগে",
+    "hoursAgo": "{} ঘণ্টা আগে",
+    "yesterday": "গতকাল"
+  },
+  "swipe": {
+    "markRead": "পড়া হয়েছে",
+    "markUnread": "অপঠিত করো"
+  },
+  "semantics": {
+    "unread": "অপঠিত",
+    "read": "পঠিত",
+    "open": "খুলতে দুবার ট্যাপ করো",
+    "close": "বন্ধ করতে দুবার ট্যাপ করো"
+  },
+  "settings": {
+    "menu": "আরও অপশন",
+    "language": "ভাষা",
+    "english": "English",
+    "bangla": "বাংলা",
+    "theme": "থিম",
+    "themeSystem": "সিস্টেম",
+    "themeLight": "লাইট",
+    "themeDark": "ডার্ক"
+  },
+  "debug": {
+    "title": "ডিবাগ সুইচ",
+    "failNextLoad": "পরের লোড ব্যর্থ করো",
+    "failNextSave": "পরের সেভ ব্যর্থ করো",
+    "emptyResponse": "খালি তালিকা দেখাও",
+    "hint": "প্রতিটি ব্যর্থতার সুইচ একবার কাজ করে, তারপর নিজে বন্ধ হয়ে যায়।"
+  }
+}
